@@ -1,7 +1,200 @@
-# 强制直连
-
-# tailscale
-IP-CIDR,100.93.164.37/24
-IP-CIDR,100.116.74.104/24
-IP-CIDR,100.65.38.119/24
-IP-CIDR,100.124.135.94/24
+# Tailscale 直连规则（OpenClash / Mihomo 自定义规则，逐行粘贴）
+# 放入规则列表靠前位置，务必位于 MATCH 及会抢先匹配的通用规则之前。
+# 生成日期：2026-12-18；DERP IPv4 来源：本机 tailscale debug derp-map
+# 域名：控制面、登录、DERP、日志等
+- DOMAIN-SUFFIX,tailscale.com,DIRECT
+- DOMAIN-SUFFIX,tailscale.io,DIRECT
+- DOMAIN-SUFFIX,ts.net,DIRECT
+# Tailscale 虚拟网段（含 MagicDNS 100.100.100.100），no-resolve 避免额外 DNS 查询
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
+# 直连 WireGuard 与 DERP STUN 常见端口
+- DST-PORT,41641,DIRECT
+- DST-PORT,3478,DIRECT
+# 官方 DERP 中继 IPv4（快照，共 93 个）。DERP 的 TCP 80/443、STUN UDP 3478 都靠此列表直连。
+# Ashburn — derp27b.tailscale.com
+- IP-CIDR,5.161.218.233/32,DIRECT,no-resolve
+# Madrid — derp19c.tailscale.com
+- IP-CIDR,45.159.97.61/32,DIRECT,no-resolve
+# Madrid — derp19b.tailscale.com
+- IP-CIDR,45.159.97.144/32,DIRECT,no-resolve
+# Madrid — derp19d.tailscale.com
+- IP-CIDR,45.159.97.233/32,DIRECT,no-resolve
+# Warsaw — derp22d.tailscale.com
+- IP-CIDR,45.159.98.145/32,DIRECT,no-resolve
+# Warsaw — derp22b.tailscale.com
+- IP-CIDR,45.159.98.196/32,DIRECT,no-resolve
+# Warsaw — derp22c.tailscale.com
+- IP-CIDR,45.159.98.253/32,DIRECT,no-resolve
+# Helsinki — derp28e.tailscale.com
+- IP-CIDR,46.62.141.44/32,DIRECT,no-resolve
+# Nuremberg — derp26c.tailscale.com
+- IP-CIDR,49.12.193.137/32,DIRECT,no-resolve
+# Nuremberg — derp26d.tailscale.com
+- IP-CIDR,49.13.204.141/32,DIRECT,no-resolve
+# Helsinki — derp28b.tailscale.com
+- IP-CIDR,65.109.143.62/32,DIRECT,no-resolve
+# Helsinki — derp28c.tailscale.com
+- IP-CIDR,95.217.2.165/32,DIRECT,no-resolve
+# Johannesburg — derp15d.tailscale.com
+- IP-CIDR,102.67.165.36/32,DIRECT,no-resolve
+# Johannesburg — derp15b.tailscale.com
+- IP-CIDR,102.67.165.90/32,DIRECT,no-resolve
+# Johannesburg — derp15c.tailscale.com
+- IP-CIDR,102.67.165.185/32,DIRECT,no-resolve
+# Nairobi — derp25c.tailscale.com
+- IP-CIDR,102.67.167.37/32,DIRECT,no-resolve
+# Nairobi — derp25d.tailscale.com
+- IP-CIDR,102.67.167.188/32,DIRECT,no-resolve
+# Nairobi — derp25b.tailscale.com
+- IP-CIDR,102.67.167.245/32,DIRECT,no-resolve
+# Hong Kong — derp20b.tailscale.com
+- IP-CIDR,103.6.84.152/32,DIRECT,no-resolve
+# Helsinki — derp28d.tailscale.com
+- IP-CIDR,157.180.28.32/32,DIRECT,no-resolve
+# Toronto — derp21b.tailscale.com
+- IP-CIDR,162.248.221.199/32,DIRECT,no-resolve
+# Toronto — derp21c.tailscale.com
+- IP-CIDR,162.248.221.215/32,DIRECT,no-resolve
+# Toronto — derp21d.tailscale.com
+- IP-CIDR,162.248.221.248/32,DIRECT,no-resolve
+# Nuremberg — derp26b.tailscale.com
+- IP-CIDR,167.235.72.200/32,DIRECT,no-resolve
+# Sydney — derp5f.tailscale.com
+- IP-CIDR,172.105.166.103/32,DIRECT,no-resolve
+# Sydney — derp5g.tailscale.com
+- IP-CIDR,172.105.169.57/32,DIRECT,no-resolve
+# Sydney — derp5e.tailscale.com
+- IP-CIDR,172.105.179.230/32,DIRECT,no-resolve
+# Mumbai — derp6b.tailscale.com
+- IP-CIDR,172.236.162.33/32,DIRECT,no-resolve
+# Mumbai — derp6c.tailscale.com
+- IP-CIDR,172.236.162.40/32,DIRECT,no-resolve
+# Mumbai — derp6d.tailscale.com
+- IP-CIDR,172.236.162.42/32,DIRECT,no-resolve
+# Tokyo — derp7h.tailscale.com
+- IP-CIDR,172.237.28.183/32,DIRECT,no-resolve
+# São Paulo — derp11g.tailscale.com
+- IP-CIDR,172.237.61.190/32,DIRECT,no-resolve
+# São Paulo — derp11e.tailscale.com
+- IP-CIDR,172.237.61.194/32,DIRECT,no-resolve
+# São Paulo — derp11f.tailscale.com
+- IP-CIDR,172.237.61.197/32,DIRECT,no-resolve
+# Singapore — derp3h.tailscale.com
+- IP-CIDR,172.237.66.30/32,DIRECT,no-resolve
+# Singapore — derp3f.tailscale.com
+- IP-CIDR,172.237.72.8/32,DIRECT,no-resolve
+# Singapore — derp3e.tailscale.com
+- IP-CIDR,172.237.72.43/32,DIRECT,no-resolve
+# Singapore — derp3g.tailscale.com
+- IP-CIDR,172.237.72.79/32,DIRECT,no-resolve
+# Tokyo — derp7f.tailscale.com
+- IP-CIDR,172.238.6.34/32,DIRECT,no-resolve
+# Tokyo — derp7g.tailscale.com
+- IP-CIDR,172.238.6.179/32,DIRECT,no-resolve
+# Tokyo — derp7e.tailscale.com
+- IP-CIDR,172.238.6.180/32,DIRECT,no-resolve
+# London — derp8f.tailscale.com
+- IP-CIDR,176.58.88.183/32,DIRECT,no-resolve
+# Paris — derp18d.tailscale.com
+- IP-CIDR,176.58.90.104/32,DIRECT,no-resolve
+# Paris — derp18b.tailscale.com
+- IP-CIDR,176.58.90.147/32,DIRECT,no-resolve
+# Paris — derp18c.tailscale.com
+- IP-CIDR,176.58.90.207/32,DIRECT,no-resolve
+# London — derp8e.tailscale.com
+- IP-CIDR,176.58.92.144/32,DIRECT,no-resolve
+# London — derp8g.tailscale.com
+- IP-CIDR,176.58.92.254/32,DIRECT,no-resolve
+# Amsterdam — derp14e.tailscale.com
+- IP-CIDR,176.58.93.27/32,DIRECT,no-resolve
+# Amsterdam — derp14c.tailscale.com
+- IP-CIDR,176.58.93.147/32,DIRECT,no-resolve
+# Amsterdam — derp14d.tailscale.com
+- IP-CIDR,176.58.93.154/32,DIRECT,no-resolve
+# Amsterdam — derp14b.tailscale.com
+- IP-CIDR,176.58.93.248/32,DIRECT,no-resolve
+# Ashburn — derp27e.tailscale.com
+- IP-CIDR,178.156.134.232/32,DIRECT,no-resolve
+# Ashburn — derp27c.tailscale.com
+- IP-CIDR,178.156.152.91/32,DIRECT,no-resolve
+# Ashburn — derp27d.tailscale.com
+- IP-CIDR,178.156.152.106/32,DIRECT,no-resolve
+# Dubai — derp23d.tailscale.com
+- IP-CIDR,185.34.3.75/32,DIRECT,no-resolve
+# Dubai — derp23c.tailscale.com
+- IP-CIDR,185.34.3.207/32,DIRECT,no-resolve
+# Dubai — derp23b.tailscale.com
+- IP-CIDR,185.34.3.232/32,DIRECT,no-resolve
+# Frankfurt — derp4i.tailscale.com
+- IP-CIDR,185.40.234.53/32,DIRECT,no-resolve
+# Frankfurt — derp4h.tailscale.com
+- IP-CIDR,185.40.234.77/32,DIRECT,no-resolve
+# Frankfurt — derp4g.tailscale.com
+- IP-CIDR,185.40.234.113/32,DIRECT,no-resolve
+# Frankfurt — derp4j.tailscale.com
+- IP-CIDR,185.40.234.176/32,DIRECT,no-resolve
+# Frankfurt — derp4f.tailscale.com
+- IP-CIDR,185.40.234.219/32,DIRECT,no-resolve
+# Frankfurt — derp4k.tailscale.com
+- IP-CIDR,185.178.202.33/32,DIRECT,no-resolve
+# Frankfurt — derp4l.tailscale.com
+- IP-CIDR,185.178.202.101/32,DIRECT,no-resolve
+# Seattle — derp10c.tailscale.com
+- IP-CIDR,192.73.240.121/32,DIRECT,no-resolve
+# Seattle — derp10d.tailscale.com
+- IP-CIDR,192.73.240.132/32,DIRECT,no-resolve
+# Seattle — derp10b.tailscale.com
+- IP-CIDR,192.73.240.161/32,DIRECT,no-resolve
+# Denver — derp13c.tailscale.com
+- IP-CIDR,192.73.242.28/32,DIRECT,no-resolve
+# Denver — derp13b.tailscale.com
+- IP-CIDR,192.73.242.187/32,DIRECT,no-resolve
+# Denver — derp13d.tailscale.com
+- IP-CIDR,192.73.242.204/32,DIRECT,no-resolve
+# Miami — derp16b.tailscale.com
+- IP-CIDR,192.73.243.135/32,DIRECT,no-resolve
+# Miami — derp16d.tailscale.com
+- IP-CIDR,192.73.243.141/32,DIRECT,no-resolve
+# Miami — derp16c.tailscale.com
+- IP-CIDR,192.73.243.229/32,DIRECT,no-resolve
+# Los Angeles — derp17b.tailscale.com
+- IP-CIDR,192.73.244.245/32,DIRECT,no-resolve
+# Dallas — derp9e.tailscale.com
+- IP-CIDR,192.73.248.83/32,DIRECT,no-resolve
+# San Francisco — derp2d.tailscale.com
+- IP-CIDR,192.73.252.65/32,DIRECT,no-resolve
+# San Francisco — derp2e.tailscale.com
+- IP-CIDR,192.73.252.134/32,DIRECT,no-resolve
+# New York City — derp1k.tailscale.com
+- IP-CIDR,199.38.181.71/32,DIRECT,no-resolve
+# New York City — derp1h.tailscale.com
+- IP-CIDR,199.38.181.93/32,DIRECT,no-resolve
+# New York City — derp1i.tailscale.com
+- IP-CIDR,199.38.181.103/32,DIRECT,no-resolve
+# New York City — derp1f.tailscale.com
+- IP-CIDR,199.38.181.104/32,DIRECT,no-resolve
+# Chicago — derp12f.tailscale.com
+- IP-CIDR,199.38.182.118/32,DIRECT,no-resolve
+# Hong Kong — derp20c.tailscale.com
+- IP-CIDR,205.147.105.30/32,DIRECT,no-resolve
+# Hong Kong — derp20d.tailscale.com
+- IP-CIDR,205.147.105.78/32,DIRECT,no-resolve
+# San Francisco — derp2f.tailscale.com
+- IP-CIDR,208.111.34.178/32,DIRECT,no-resolve
+# Los Angeles — derp17c.tailscale.com
+- IP-CIDR,208.111.40.12/32,DIRECT,no-resolve
+# Los Angeles — derp17d.tailscale.com
+- IP-CIDR,208.111.40.216/32,DIRECT,no-resolve
+# New York City — derp1j.tailscale.com
+- IP-CIDR,209.177.145.118/32,DIRECT,no-resolve
+# New York City — derp1g.tailscale.com
+- IP-CIDR,209.177.145.120/32,DIRECT,no-resolve
+# Dallas — derp9d.tailscale.com
+- IP-CIDR,209.177.156.94/32,DIRECT,no-resolve
+# Dallas — derp9f.tailscale.com
+- IP-CIDR,209.177.156.197/32,DIRECT,no-resolve
+# Chicago — derp12e.tailscale.com
+- IP-CIDR,209.177.158.15/32,DIRECT,no-resolve
+# Chicago — derp12d.tailscale.com
+- IP-CIDR,209.177.158.246/32,DIRECT,no-resolve
